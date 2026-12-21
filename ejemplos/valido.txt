@@ -1,0 +1,36 @@
+| Variables globales
+glob int total Ͱ 0 »
+glob float matriz ʃ2ʅʃ2ʅ Ͱ ¿¿1.5, 2.0?, ¿3.25, 4.0?? »
+
+¡ Función con parámetros:
+  comentario de varias líneas !
+gift int calcular є int a, int b э ¿
+    loc int r Ͱ є a + b э * 2 pot 3 »
+    r Ͱ r // 4 - 10 mod 3 »
+    return r »
+?
+
+gift bool revisar є float x э ¿
+    loc bool listo Ͱ true »
+loc bool ok Ͱ є ʃxʅ >= ʃ-1.5ʅ э λ є Σ є false э э »
+    return ok »
+?
+
+coal navidad є э ¿
+    loc char letra Ͱ 'a' »
+    loc string saludo Ͱ "Feliz | navidad ¡ñ!" »
+    loc int i Ͱ 0 »
+    get є i э »
+    loop
+        ++i »
+        matrizʃ0ʅʃ1ʅ Ͱ 7.5 / 2.0 »
+        exit when є ʃiʅ > ʃ10ʅ э θ є ʃtotalʅ <= ʃ0ʅ э »
+    end loop »
+    if є ʃiʅ < ʃ5ʅ э ¿ show є saludo э » ?
+    elif є є ʃiʅ != ʃ7ʅ э θ є ʃiʅ == ʃ8ʅ э э ¿ --i » ?
+    else ¿ show є "fin" э » ?
+    switch є i э ¿
+        case 1 ¿ break » ?
+        default ¿ total Ͱ calcular є i, 2 э » ?
+    ?
+?

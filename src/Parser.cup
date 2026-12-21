@@ -1,0 +1,91 @@
+/*
+ * Fase léxica: este archivo declara los terminales, de donde CUP genera sym.java.
+ * CUP exige al menos una producción. La gramática de abajo solo acepta cualquier
+ * secuencia de tokens; se reemplaza por la real en la fase sintáctica.
+ */
+package analizador;
+
+import java_cup.runtime.*;
+
+terminal String GLOB, LOC, GIFT, COAL, NAVIDAD;
+terminal String INT, FLOAT, BOOL, CHAR, STRING;
+terminal String IF, ELIF, ELSE, LOOP, EXIT;
+terminal String WHEN, END, SWITCH, CASE, DEFAULT;
+terminal String RETURN, BREAK, SHOW, GET, POTENCIA;
+terminal String MODULO, LIT_TRUE, LIT_FALSE, LIT_ENTERO, LIT_FLOTANTE;
+terminal String LIT_CARACTER, LIT_CADENA, IDENTIFICADOR, ASIGNACION, INCREMENTO;
+terminal String DECREMENTO, SUMA, RESTA, MULTIPLICACION, DIVISION_ENTERA;
+terminal String DIVISION, MENOR_IGUAL, MENOR, MAYOR_IGUAL, MAYOR;
+terminal String IGUAL, DIFERENTE, AND, OR, NOT;
+terminal String BLOQUE_ABRE, BLOQUE_CIERRA, PAREN_ABRE, PAREN_CIERRA, CORCHETE_ABRE;
+terminal String CORCHETE_CIERRA, COMA, FIN_EXPRESION;
+
+non terminal programa, tokens, token;
+
+start with programa;
+
+programa ::= tokens;
+
+tokens ::= tokens token
+         | /* vacío */
+         ;
+
+token ::= GLOB
+        | LOC
+        | GIFT
+        | COAL
+        | NAVIDAD
+        | INT
+        | FLOAT
+        | BOOL
+        | CHAR
+        | STRING
+        | IF
+        | ELIF
+        | ELSE
+        | LOOP
+        | EXIT
+        | WHEN
+        | END
+        | SWITCH
+        | CASE
+        | DEFAULT
+        | RETURN
+        | BREAK
+        | SHOW
+        | GET
+        | POTENCIA
+        | MODULO
+        | LIT_TRUE
+        | LIT_FALSE
+        | LIT_ENTERO
+        | LIT_FLOTANTE
+        | LIT_CARACTER
+        | LIT_CADENA
+        | IDENTIFICADOR
+        | ASIGNACION
+        | INCREMENTO
+        | DECREMENTO
+        | SUMA
+        | RESTA
+        | MULTIPLICACION
+        | DIVISION_ENTERA
+        | DIVISION
+        | MENOR_IGUAL
+        | MENOR
+        | MAYOR_IGUAL
+        | MAYOR
+        | IGUAL
+        | DIFERENTE
+        | AND
+        | OR
+        | NOT
+        | BLOQUE_ABRE
+        | BLOQUE_CIERRA
+        | PAREN_ABRE
+        | PAREN_CIERRA
+        | CORCHETE_ABRE
+        | CORCHETE_CIERRA
+        | COMA
+        | FIN_EXPRESION
+        ;

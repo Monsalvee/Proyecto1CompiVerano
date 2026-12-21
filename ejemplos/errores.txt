@@ -1,0 +1,15 @@
+coal navidad є э ¿
+    loc int a Ͱ 5 @ 3 »
+    loc int 2b Ͱ 1 »
+    loc float f Ͱ 1.2.3 »
+    loc float g Ͱ 3. »
+    loc char c Ͱ 'ab' »
+    loc char d Ͱ '' »
+    loc char e Ͱ 'x »
+    loc string s Ͱ "sin cerrar »
+    a Ͱ (1 + 2) »
+    a = 4 »
+    show є a э »
+    ¡ comentario que nunca se cierra
+    a Ͱ 8 »
+?
