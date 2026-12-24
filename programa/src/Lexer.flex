@@ -64,7 +64,7 @@ import java_cup.runtime.Symbol;
  * a tokens, ignoran como comentarios/espacios o clasifican como errores.
  * Las formas aceptadas son deliberadamente simples: identificadores ASCII;
  * enteros cero o sin ceros iniciales (con signo opcional); flotantes con parte
- * fraccionaria terminada en dígito distinto de cero, salvo 0.0; un carácter por
+ * entera sin ceros iniciales, signo opcional y uno o más dígitos fraccionarios; un carácter por
  * literal char; cadenas sin saltos de línea ni escapes definidos aquí.
  */
 FinLinea       = \r\n | \r | \n
@@ -75,7 +75,7 @@ Digito         = [0-9]
 Identificador  = ({Letra} | "_") ({Letra} | {Digito} | "_")*
 
 LitEntero      = 0|[+-]?[1-9][0-9]*
-LitFlotante    = 0\.0|((0|[1-9][0-9]*)\.[0-9]*[1-9])
+LitFlotante    = [+-]?(0|[1-9][0-9]*)\.[0-9]+
 LitCaracter    = "'" [^'\r\n] "'"
 LitCadena      = \" [^\"\r\n]* \"
 

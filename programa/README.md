@@ -51,7 +51,7 @@ El Anexo I no fija la escritura de estos elementos, así que se eligió:
 - Ramas del switch: `case` y `default`, sin dos puntos.
 - Identificadores: letras sin tilde, dígitos y `_`; no empiezan con dígito.
 - Enteros: `0` o un entero decimal distinto de cero sin ceros iniciales, con signo `+` o `-` opcional.
-- Flotantes: `0.0` o una parte entera (`0` o un entero sin ceros iniciales), punto y fracción que termina en dígito distinto de cero.
+- Flotantes: signo opcional, parte entera (`0` o un entero sin ceros iniciales), punto y uno o más dígitos decimales; por ejemplo, `2.0` y `-1.5`.
 - Carácter entre comillas simples y cadena entre comillas dobles, sin secuencias de escape.
 
 Otras consecuencias de las reglas:
