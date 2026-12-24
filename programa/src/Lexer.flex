@@ -63,8 +63,9 @@ import java_cup.runtime.Symbol;
  * Entrada: caracteres del flujo. Salida: coincidencias que las reglas traducen
  * a tokens, ignoran como comentarios/espacios o clasifican como errores.
  * Las formas aceptadas son deliberadamente simples: identificadores ASCII;
- * enteros decimales; flotantes con dígitos a ambos lados del punto; un carácter
- * por literal char; cadenas sin saltos de línea ni escapes definidos aquí.
+ * enteros cero o sin ceros iniciales (con signo opcional); flotantes con parte
+ * fraccionaria terminada en dígito distinto de cero, salvo 0.0; un carácter por
+ * literal char; cadenas sin saltos de línea ni escapes definidos aquí.
  */
 FinLinea       = \r\n | \r | \n
 Espacio        = [ \t\f\r\n]+
@@ -73,8 +74,8 @@ Letra          = [a-zA-Z]
 Digito         = [0-9]
 Identificador  = ({Letra} | "_") ({Letra} | {Digito} | "_")*
 
-LitEntero      = {Digito}+
-LitFlotante    = {Digito}+ "." {Digito}+
+LitEntero      = 0|[+-]?[1-9][0-9]*
+LitFlotante    = 0\.0|((0|[1-9][0-9]*)\.[0-9]*[1-9])
 LitCaracter    = "'" [^'\r\n] "'"
 LitCadena      = \" [^\"\r\n]* \"
 
@@ -84,8 +85,10 @@ ComentBloque   = "¡" [^!]* "!"
 /*
  * Patrones de error, probados en el estado normal.
  * Restricciones: delimitadores de carácter/cadena no pueden cruzar líneas;
- * un comentario de bloque debe terminar en "!".
+ * un comentario de bloque debe terminar en "!"; los identificadores no pueden
+ * iniciar con dígitos y a continuación contener letras o "_".
  */
+IdentificadorMalformado = {Digito}+ ({Letra} | "_") ({Letra} | {Digito} | "_")*
 NumeroInvalido     = {Digito} ({Letra} | {Digito} | "_" | ".")*
 CaracterInvalido   = "'" [^'\r\n]* "'"
 CaracterSinCerrar  = "'" [^'\r\n]*
@@ -184,6 +187,7 @@ ComentSinCerrar    = "¡" [^!]*
    * produce terminal. El comentario sin cerrar conserva "¡" como lexema del
    * error y descarta el resto de su línea mediante la recuperación.
    */
+  {IdentificadorMalformado} { error("Identificador mal formado", yytext()); }
   {NumeroInvalido}     { error("Número mal formado", yytext()); }
   {CaracterInvalido}   { error("Literal de carácter inválido: debe contener exactamente un carácter", yytext()); }
   {CaracterSinCerrar}  { error("Literal de carácter sin cerrar", yytext()); }

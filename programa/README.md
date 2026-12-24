@@ -39,7 +39,7 @@ Línea y columna empiezan en 1.
 
 Se usa recuperación en modo pánico: se registra el error, se descarta el resto de la línea y el análisis sigue en la siguiente. Por eso se reporta como máximo un error por línea. Los tokens reconocidos antes del error se conservan.
 
-Se detectan caracteres no reconocidos, números mal formados (`2b`, `3.`, `1.2.3`), literales de carácter inválidos o sin cerrar, cadenas sin cerrar y comentarios de varias líneas sin cerrar.
+Se detectan caracteres no reconocidos, identificadores mal formados que comienzan con dígitos y continúan con letras o `_` (por ejemplo, `2b`), números mal formados (`01`, `3.`, `1.2.3`), literales de carácter inválidos o sin cerrar, cadenas sin cerrar y comentarios de varias líneas sin cerrar.
 
 ## Decisiones de diseño
 
@@ -50,6 +50,8 @@ El Anexo I no fija la escritura de estos elementos, así que se eligió:
 - Relacionales: `<`, `<=`, `>`, `>=`, `==`, `!=`.
 - Ramas del switch: `case` y `default`, sin dos puntos.
 - Identificadores: letras sin tilde, dígitos y `_`; no empiezan con dígito.
+- Enteros: `0` o un entero decimal distinto de cero sin ceros iniciales, con signo `+` o `-` opcional.
+- Flotantes: `0.0` o una parte entera (`0` o un entero sin ceros iniciales), punto y fracción que termina en dígito distinto de cero.
 - Carácter entre comillas simples y cadena entre comillas dobles, sin secuencias de escape.
 
 Otras consecuencias de las reglas:
