@@ -1,12 +1,18 @@
 /*
- * Fase léxica: este archivo declara los terminales, de donde CUP genera sym.java.
- * CUP exige al menos una producción. La gramática de abajo solo acepta cualquier
- * secuencia de tokens; se reemplaza por la real en la fase sintáctica.
+ * Esqueleto de analizador sintáctico CUP para el lenguaje imperativo del Anexo I.
+ * Entrada: secuencia de terminales producida por Lexer y declarada en este archivo.
+ * Salida: Parser y sym.java generados por CUP; la gramática reconoce cualquier
+ * secuencia de terminales, no construye un árbol ni valida estructuras del lenguaje.
+ * Restricciones: esta es una gramática provisional para la fase léxica; acepta
+ * secuencias vacías y cualquier orden de terminales, por lo que no detecta errores
+ * sintácticos reales. Debe reemplazarse por la gramática del lenguaje para validar
+ * programas completos.
  */
 package analizador;
 
 import java_cup.runtime.*;
 
+/* Terminales entregados por Lexer. Todos llevan el lexema original como valor String. */
 terminal String GLOB, LOC, GIFT, COAL, NAVIDAD;
 terminal String INT, FLOAT, BOOL, CHAR, STRING;
 terminal String IF, ELIF, ELSE, LOOP, EXIT;
@@ -20,16 +26,31 @@ terminal String IGUAL, DIFERENTE, AND, OR, NOT;
 terminal String BLOQUE_ABRE, BLOQUE_CIERRA, PAREN_ABRE, PAREN_CIERRA, CORCHETE_ABRE;
 terminal String CORCHETE_CIERRA, COMA, FIN_EXPRESION;
 
+/* No terminales de la gramática provisional: lista de programa y sus componentes. */
 non terminal programa, tokens, token;
 
+/* CUP inicia el análisis con un programa completo. */
 start with programa;
 
+/*
+ * programa: símbolo inicial, que admite la secuencia completa de terminales.
+ * Entrada: cero o más tokens. Salida: reconocimiento de la secuencia como programa.
+ */
 programa ::= tokens;
 
+/*
+ * tokens: lista recursiva de tokens, con alternativa vacía para admitir entrada
+ * sin terminales. La recursión consume un token por elemento.
+ */
 tokens ::= tokens token
          | /* vacío */
          ;
 
+/*
+ * token: clasifica cada terminal léxico como un elemento válido de la lista.
+ * No impone orden, contexto, tipos ni estructura; cada alternativa corresponde
+ * a un terminal declarado arriba.
+ */
 token ::= GLOB
         | LOC
         | GIFT
