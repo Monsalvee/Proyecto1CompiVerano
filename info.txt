@@ -1,10 +1,9 @@
 IC-5701: Compiladores e Intérpretes
 VERANO 1 2026
 Juan Carlos Monsalve Perez
-202
+2023141521
 Ian Alexander Valerio Steller
 2025085826
 Proyecto #1: Análisis Léxico
 Fecha de entrega: Jueves 24 de diciembre de 2026
-g. Estatus de la entrega (debe ser CONGRUENTE con la solución entregada):
-[Deplorable|Regular|Buena|MuyBuena|Excelente|Superior]
+Estatus de la entrega: Excelente
